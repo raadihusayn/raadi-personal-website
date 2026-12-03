@@ -144,6 +144,15 @@ h1{font:800 clamp(3rem,1.2rem + 5.6vw,6.2rem)/.98 var(--display);letter-spacing:
 .lists b{font-weight:700}
 .lists .by{grid-column:1;font-size:.93rem;color:rgba(255,255,255,.78)}
 .lists .yr{grid-column:2;grid-row:1;font-size:.9rem;color:rgba(255,255,255,.78);white-space:nowrap;padding-top:2px}
+.lists{align-items:start;margin-top:clamp(2.4rem,4vw,3.6rem)}
+.fold summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:10px 0;border-top:2px solid #fff}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary .learn__sub{margin:0}
+.fold__n{display:inline-flex;align-items:center;gap:12px;font-weight:500;font-size:.95rem;color:rgba(255,255,255,.84);white-space:nowrap}
+.fold__n::after{content:"+";font:500 1.7rem/1 var(--display);color:#fff}
+.fold[open] .fold__n::after{content:"\2212"}
+.fold summary:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.fold summary:hover .learn__sub{text-decoration:underline;text-underline-offset:6px}
 
 .brief{padding:clamp(4rem,3rem + 5vw,7rem) 0}
 .brief .folio{grid-column:1/-1}
@@ -157,6 +166,7 @@ h1{font:800 clamp(3rem,1.2rem + 5.6vw,6.2rem)/.98 var(--display);letter-spacing:
 .facts a,footer a{text-underline-offset:4px}
 
 .faq{padding:clamp(3rem,2rem + 4vw,6rem) 0;border-top:1px solid var(--line)}
+.brief{border-top:1px solid var(--line)}
 .faq .folio{grid-column:1/-1}
 .faq__list{grid-column:1/10}
 .faq__list div{padding:22px 0;border-top:1px solid var(--line)}
@@ -252,7 +262,7 @@ footer{padding:clamp(3rem,2rem + 3vw,4.5rem) 0 28px;font-size:.95rem;border-top:
 <nav id="nav" aria-label="Main"><div class="wrap navrow">
   <a class="brand" href="#top">Raadi (Husayn) Chowdhury</a>
   <div class="links">
-    <a href="#about">About</a><a href="#story">Story</a><a href="#background">Background</a><a href="#learning">Mentors</a><a href="#faq">Questions</a>
+    <a href="#work">Work with me</a><a href="#about">About</a><a href="#learning">Mentors</a><a href="#story">Story</a><a href="#background">Background</a><a href="#faq">Questions</a>
     <a class="navcta" href="#work">Book a calm call</a>
   </div>
 </div></nav>
@@ -274,23 +284,8 @@ footer{padding:clamp(3rem,2rem + 3vw,4.5rem) 0 28px;font-size:.95rem;border-top:
   </div>
 </div></header>
 
-<section id="about" class="about"><div class="wrap g12">
-  <h2 class="folio"><span aria-hidden="true">01 / </span>A note from me</h2>
-  <div class="about__body reveal">
-    <p class="lede">Thank you for stopping by. For more than 22 years I worked in UK banking, home finance and operations, mostly behind the scenes.</p>
-    <p>Big decisions feel harder when someone is rushing you. So I work the other way. We start with one calm call. I explain each step in plain English, and you decide in your own time.</p>
-    <p>Today I do that in two places. I help busy professionals buy off-plan property in Dubai, and I help businesses and charities put AI to work. No pressure. Step by step.</p>
-    <p class="sign">Raadi Husayn</p>
-  </div>
-  <ol class="reasons reveal" aria-label="Why people work with me">
-    <li><b>Regulated-banking discipline.</b> I helped Al Rayan Bank win its FSA banking licence, and wrote the 200-page process document behind its home purchase plan.</li>
-    <li><b>A record in operations.</b> As Chief Operations Officer at WorldSIM: revenue up 25%, operating costs down 20%, customer satisfaction up 40%.</li>
-    <li><b>I use what I teach.</b> I built my own website and lead system with AI, and I run my business on it every day.</li>
-  </ol>
-</div></section>
-
 <section id="work" class="work"><div class="wrap">
-  <p class="folio"><span aria-hidden="true">02 / </span>Work with me</p>
+  <p class="folio"><span aria-hidden="true">01 / </span>Work with me</p>
   <h2>Two ways I can help. Choose yours.</h2>
   <a class="row reveal" href="https://raadicapitalgroup.com">
     <h3>Raadi Capital Group</h3>
@@ -305,8 +300,65 @@ footer{padding:clamp(3rem,2rem + 3vw,4.5rem) 0 28px;font-size:.95rem;border-top:
   <p class="work__note">Each link opens that business's own website, where you can book a free 30-minute call.</p>
 </div></section>
 
+<section id="about" class="about"><div class="wrap g12">
+  <h2 class="folio"><span aria-hidden="true">02 / </span>A note from me</h2>
+  <div class="about__body reveal">
+    <p class="lede">Thank you for stopping by. For more than 22 years I worked in UK banking, home finance and operations, mostly behind the scenes.</p>
+    <p>Big decisions feel harder when someone is rushing you. So I work the other way. We start with one calm call. I explain each step in plain English, and you decide in your own time.</p>
+    <p>Today I do that in two places. I help busy professionals buy off-plan property in Dubai, and I help businesses and charities put AI to work. No pressure. Step by step.</p>
+    <p class="sign">Raadi Husayn</p>
+  </div>
+  <ol class="reasons reveal" aria-label="Why people work with me">
+    <li><b>Regulated-banking discipline.</b> I helped Al Rayan Bank win its FSA banking licence, and wrote the 200-page process document behind its home purchase plan.</li>
+    <li><b>A record in operations.</b> As Chief Operations Officer at WorldSIM: revenue up 25%, operating costs down 20%, customer satisfaction up 40%.</li>
+    <li><b>I use what I teach.</b> I built my own website and lead system with AI, and I run my business on it every day.</li>
+  </ol>
+</div></section>
+
+<section id="learning" class="learn"><div class="wrap">
+  <h2 class="folio"><span aria-hidden="true">03 / </span>Mentors and learning</h2>
+  <h3 class="learn__h reveal">Always learning, from people who have done it.</h3>
+  <p class="learn__intro reveal">Experience got me here. Mentors keep me sharp. These are the people I learn from, and what I study with them.</p>
+  <ol class="mentors" aria-label="My mentors">
+    <li class="reveal"><h4>Vishen Lakhiani</h4><p class="with">Mindvalley University</p><p>AI for Founders, and my Mindvalley Masteries.</p></li>
+    <li class="reveal"><h4>Rob Moore</h4><p class="with">Progressive Property and Money School Gold</p><p>Property, money and business. AI Profit School, with Sabrina Stocker.</p></li>
+    <li class="reveal"><h4>Sabrina Stocker</h4><p class="with">AI Profit School</p><p>AI Mastermind and the AI Advantage Masterclass, with Rob Moore.</p></li>
+    <li class="reveal"><h4>Iman Oubou</h4><p class="with">vocable.ai</p><p>AI content and AI avatars.</p></li>
+  </ol>
+  <h3 class="learn__sub">Mindvalley Masteries</h3>
+  <p class="learn__note">Micro degrees at Mindvalley University, 2025 to 2027.</p>
+  <ol class="mast reveal" aria-label="Mindvalley Masteries">
+    <li><div><b>AI for Founders</b><span>Mastery</span></div></li>
+    <li><div><b>AI</b><span>Mastery</span></div></li>
+    <li><div><b>Entrepreneurship</b><span>Mastery</span></div></li>
+    <li><div><b>Social Media</b><span>Mastery</span></div></li>
+  </ol>
+  <div class="lists">
+    <details class="fold reveal"><summary><h3 class="learn__sub">Courses</h3><span class="fold__n">8 courses</span></summary>
+    <ul>
+      <li><b>AI Mastermind</b><span class="by">Sabrina Stocker and Rob Moore</span><span class="yr">2026 to 2027</span></li>
+      <li><b>AI Advantage Masterclass</b><span class="by">Sabrina Stocker and Rob Moore</span><span class="yr">2026</span></li>
+      <li><b>AI Content Income System</b><span class="by">Iman Oubou</span><span class="yr">2026 to 2027</span></li>
+      <li><b>Claude Masterclass for Social Media</b><span class="by">Iman Oubou</span><span class="yr">2026</span></li>
+      <li><b>Neuroscience, Psychology and Cognitive Performance Masterclass</b><span class="by">LoveBrain</span><span class="yr">2025</span></li>
+      <li><b>Wealth Through Property</b><span class="by">SH Wealth Academy and Touchstone Wealth Academy</span><span class="yr">2024 and 2025</span></li>
+      <li><b>Management Development Programme and Situational Leadership</b><span class="by">Al Rayan Bank</span><span class="yr">2010</span></li>
+      <li><b>Sales and Service</b><span class="by">NatWest</span><span class="yr">2002</span></li>
+    </ul></details>
+    <details class="fold reveal"><summary><h3 class="learn__sub">Memberships</h3><span class="fold__n">6 memberships</span></summary>
+    <ul>
+      <li><b>Mindvalley University</b><span class="by">Vishen Lakhiani</span><span class="yr">Since 2025</span></li>
+      <li><b>Progressive Property</b><span class="by">Rob Moore</span><span class="yr">Since 2026</span></li>
+      <li><b>Money School Gold</b><span class="by">Rob Moore</span><span class="yr">Since 2026</span></li>
+      <li><b>AI Profit School</b><span class="by">Rob Moore and Sabrina Stocker</span><span class="yr">Since 2026</span></li>
+      <li><b>vocable.ai community</b><span class="by">Iman Oubou</span><span class="yr">Since 2026</span></li>
+      <li><b>LoveBrain</b><span class="by">Yusuf Aslam and Francesca Del Corso</span><span class="yr">Since 2021</span></li>
+    </ul></details>
+  </div>
+</div></section>
+
 <section id="story" class="story"><div class="wrap">
-  <h2 class="folio"><span aria-hidden="true">03 / </span>The story</h2>
+  <h2 class="folio"><span aria-hidden="true">04 / </span>The story</h2>
   <ol class="pillars">
     <li class="reveal"><span class="when">2014 to 2024</span><h3>The charity years</h3><p>I helped a charity that supports orphans, widows, the poor and people in need worldwide. For ten years, working alongside its team, my consultancy helped run its operations, from its technology to its donation and orphan sponsorship system. Together we launched medical camps. In that time, its donations grew by 50% to £3M a year.</p></li>
     <li class="reveal"><span class="when">2025</span><h3>A tourist trip to Dubai</h3><p>I went as a tourist and loved it. I met Damac's team, toured Damac Hills, and became a referrer. My first buyer's purchase went ahead safely.</p></li>
@@ -315,7 +367,7 @@ footer{padding:clamp(3rem,2rem + 3vw,4.5rem) 0 28px;font-size:.95rem;border-top:
 </div></section>
 
 <section id="background" class="bg"><div class="wrap g12">
-  <h2 class="folio"><span aria-hidden="true">04 / </span>Work background</h2>
+  <h2 class="folio"><span aria-hidden="true">05 / </span>Work background</h2>
   <div class="bg__head reveal">
     <h3>More than 22 years, role by role.</h3>
     <p>Banking, home finance, telecoms, operations and compliance. Newest first.</p>
@@ -373,50 +425,17 @@ footer{padding:clamp(3rem,2rem + 3vw,4.5rem) 0 28px;font-size:.95rem;border-top:
   </ol>
 </div></section>
 
-<section id="learning" class="learn"><div class="wrap">
-  <h2 class="folio"><span aria-hidden="true">05 / </span>Mentors and learning</h2>
-  <h3 class="learn__h reveal">Always learning, from people who have done it.</h3>
-  <p class="learn__intro reveal">Experience got me here. Mentors keep me sharp. These are the people I learn from, and what I study with them.</p>
-  <ol class="mentors" aria-label="My mentors">
-    <li class="reveal"><h4>Vishen Lakhiani</h4><p class="with">Mindvalley University</p><p>AI for Founders, and my Mindvalley Masteries.</p></li>
-    <li class="reveal"><h4>Rob Moore</h4><p class="with">Progressive Property and Money School Gold</p><p>Property, money and business. AI Profit School, with Sabrina Stocker.</p></li>
-    <li class="reveal"><h4>Sabrina Stocker</h4><p class="with">AI Profit School</p><p>AI Mastermind and the AI Advantage Masterclass, with Rob Moore.</p></li>
-    <li class="reveal"><h4>Iman Oubou</h4><p class="with">vocable.ai</p><p>AI content and AI avatars.</p></li>
-  </ol>
-  <h3 class="learn__sub">Mindvalley Masteries</h3>
-  <p class="learn__note">Micro degrees at Mindvalley University, 2025 to 2027.</p>
-  <ol class="mast reveal" aria-label="Mindvalley Masteries">
-    <li><div><b>AI for Founders</b><span>Mastery</span></div></li>
-    <li><div><b>AI</b><span>Mastery</span></div></li>
-    <li><div><b>Entrepreneurship</b><span>Mastery</span></div></li>
-    <li><div><b>Social Media</b><span>Mastery</span></div></li>
-  </ol>
-  <div class="lists">
-    <div class="reveal"><h3 class="learn__sub">Courses</h3>
-    <ul>
-      <li><b>AI Mastermind</b><span class="by">Sabrina Stocker and Rob Moore</span><span class="yr">2026 to 2027</span></li>
-      <li><b>AI Advantage Masterclass</b><span class="by">Sabrina Stocker and Rob Moore</span><span class="yr">2026</span></li>
-      <li><b>AI Content Income System</b><span class="by">Iman Oubou</span><span class="yr">2026 to 2027</span></li>
-      <li><b>Claude Masterclass for Social Media</b><span class="by">Iman Oubou</span><span class="yr">2026</span></li>
-      <li><b>Neuroscience, Psychology and Cognitive Performance Masterclass</b><span class="by">LoveBrain</span><span class="yr">2025</span></li>
-      <li><b>Wealth Through Property</b><span class="by">SH Wealth Academy and Touchstone Wealth Academy</span><span class="yr">2024 and 2025</span></li>
-      <li><b>Management Development Programme and Situational Leadership</b><span class="by">Al Rayan Bank</span><span class="yr">2010</span></li>
-      <li><b>Sales and Service</b><span class="by">NatWest</span><span class="yr">2002</span></li>
-    </ul></div>
-    <div class="reveal"><h3 class="learn__sub">Memberships</h3>
-    <ul>
-      <li><b>Mindvalley University</b><span class="by">Vishen Lakhiani</span><span class="yr">Since 2025</span></li>
-      <li><b>Progressive Property</b><span class="by">Rob Moore</span><span class="yr">Since 2026</span></li>
-      <li><b>Money School Gold</b><span class="by">Rob Moore</span><span class="yr">Since 2026</span></li>
-      <li><b>AI Profit School</b><span class="by">Rob Moore and Sabrina Stocker</span><span class="yr">Since 2026</span></li>
-      <li><b>vocable.ai community</b><span class="by">Iman Oubou</span><span class="yr">Since 2026</span></li>
-      <li><b>LoveBrain</b><span class="by">Yusuf Aslam and Francesca Del Corso</span><span class="yr">Since 2021</span></li>
-    </ul></div>
+<section id="faq" class="faq"><div class="wrap g12">
+  <h2 class="folio"><span aria-hidden="true">06 / </span>Questions</h2>
+  <div class="faq__list">
+    <div class="reveal"><h3>Who is Raadi Chowdhury?</h3><p>Raadi (Husayn) Chowdhury, also known as Raadi Husayn, is an entrepreneur and philanthropist based in Birmingham, UK. He spent more than 22 years in UK banking, home finance and operations. Today he runs two businesses: Raadi Capital Group and RAADI AI.</p></div>
+    <div class="reveal"><h3>What does Raadi help with?</h3><p>Two things. Through Raadi Capital Group, he is a UK-registered referrer who helps busy professionals buy off-plan property in Dubai. Through RAADI AI, he helps businesses, charities and individuals put AI to work, step by step.</p></div>
+    <div class="reveal"><h3>How do I book a call, and what does it cost?</h3><p>Choose the business that fits and book on its website. The first call is free and lasts 30 minutes. Property buyers pay Raadi nothing. For AI work, what it costs depends on what you need, and that is explained on the RAADI AI website.</p></div>
   </div>
 </div></section>
 
 <section id="brief" class="brief"><div class="wrap g12">
-  <h2 class="folio"><span aria-hidden="true">06 / </span>In brief, for hosts and introductions</h2>
+  <h2 class="folio"><span aria-hidden="true">07 / </span>In brief, for hosts and introductions</h2>
   <div class="brief__bio reveal">
     <p>Raadi (Husayn) Chowdhury is an entrepreneur and philanthropist. He helps busy people take big decisions calmly: buying off-plan property in Dubai, or putting AI to work. He spent more than 22 years in UK banking, home finance and operations.</p>
     <p>At Al Rayan Bank he helped win its FSA banking licence, helped set up its first call centre and wrote the 200-page process document behind approval of its home purchase plan. As Chief Operations Officer at WorldSIM he delivered 25% revenue growth, cut operating costs by 20% and raised customer satisfaction by 40%.</p>
@@ -430,15 +449,6 @@ footer{padding:clamp(3rem,2rem + 3vw,4.5rem) 0 28px;font-size:.95rem;border-top:
     <div><dt>Message</dt><dd>Big Decisions, Taken Calmly</dd></div>
     <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/raadichowdhury">linkedin.com/in/raadichowdhury</a></dd></div>
   </dl>
-</div></section>
-
-<section id="faq" class="faq"><div class="wrap g12">
-  <h2 class="folio"><span aria-hidden="true">07 / </span>Questions</h2>
-  <div class="faq__list">
-    <div class="reveal"><h3>Who is Raadi Chowdhury?</h3><p>Raadi (Husayn) Chowdhury, also known as Raadi Husayn, is an entrepreneur and philanthropist based in Birmingham, UK. He spent more than 22 years in UK banking, home finance and operations. Today he runs two businesses: Raadi Capital Group and RAADI AI.</p></div>
-    <div class="reveal"><h3>What does Raadi help with?</h3><p>Two things. Through Raadi Capital Group, he is a UK-registered referrer who helps busy professionals buy off-plan property in Dubai. Through RAADI AI, he helps businesses, charities and individuals put AI to work, step by step.</p></div>
-    <div class="reveal"><h3>How do I book a call, and what does it cost?</h3><p>Choose the business that fits and book on its website. The first call is free and lasts 30 minutes. Property buyers pay Raadi nothing. For AI work, what it costs depends on what you need, and that is explained on the RAADI AI website.</p></div>
-  </div>
 </div></section>
 
 <section id="contact" class="contact"><div class="wrap">
@@ -460,10 +470,11 @@ footer{padding:clamp(3rem,2rem + 3vw,4.5rem) 0 28px;font-size:.95rem;border-top:
     <nav aria-labelledby="f-page">
       <h2 id="f-page">This page</h2>
       <ul>
+        <li><a href="#work">Work with me</a></li>
         <li><a href="#about">About</a></li>
+        <li><a href="#learning">Mentors and learning</a></li>
         <li><a href="#story">Story</a></li>
         <li><a href="#background">Work background</a></li>
-        <li><a href="#learning">Mentors and learning</a></li>
         <li><a href="#faq">Questions</a></li>
       </ul>
     </nav>
