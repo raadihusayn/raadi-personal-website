@@ -12,10 +12,13 @@
 <meta property="og:url" content="https://raadi.co.uk/">
 <link rel="canonical" href="https://raadi.co.uk/">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#1B2A4A">
+<link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/avif" imagesrcset="images/portrait-480.avif 480w, images/portrait-760.avif 760w, images/portrait-1040.avif 1040w" imagesizes="(max-width:760px) 70vw, (max-width:1400px) 36vw, 520px" fetchpriority="high">
 <style>
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:500 800;font-display:swap;src:url(fonts/plus-jakarta-sans.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/dm-sans.woff2) format('woff2')}
 :root{--paper:#FFFFFF;--tint:#E6EAF2;--ink:#131A24;--muted:#56606E;--accent:#1B2A4A;--line:rgba(19,26,36,.14);--display:'Plus Jakarta Sans',Arial,sans-serif;--body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -49,6 +52,7 @@ nav{position:sticky;top:0;z-index:40;height:72px;display:flex;align-items:center
 .hero__grid{align-items:center;min-height:min(88vh,820px)}
 .hero__text{grid-column:1/7;padding:48px 0;position:relative;z-index:2}
 .hero__media{grid-column:7/-1;grid-row:1;align-self:stretch;background:var(--tint);margin-right:calc(50% - 50vw);margin-top:-72px;display:flex;align-items:center;position:relative}
+.hero__media picture{display:contents}
 .hero__media img{width:min(76%,520px);height:auto;aspect-ratio:1/1;clip-path:circle(48.4%);margin-left:-11%;position:relative;z-index:2;filter:saturate(.86)}
 .hero__cap{writing-mode:vertical-rl;transform:rotate(180deg);position:absolute;right:calc(50vw - 50% + 28px);bottom:32px;font:500 .8rem var(--body);letter-spacing:.08em}
 h1{font:800 clamp(3rem,1.2rem + 5.6vw,6.2rem)/.98 var(--display);letter-spacing:-.04em;max-width:8ch}
@@ -86,6 +90,25 @@ h1{font:800 clamp(3rem,1.2rem + 5.6vw,6.2rem)/.98 var(--display);letter-spacing:
 .pillars h3{font:700 clamp(1.4rem,1rem + 1.2vw,1.9rem)/1.12 var(--display);letter-spacing:-.025em;margin:8px 0 10px}
 .pillars p{font-size:.98rem}
 
+.bg{padding:clamp(4rem,3rem + 5vw,7rem) 0}
+.bg .folio{grid-column:1/-1}
+.bg__head{grid-column:1/5;align-self:start;position:sticky;top:104px}
+.bg__head h3{font:800 clamp(2rem,1.3rem + 2.4vw,3.4rem)/1.02 var(--display);letter-spacing:-.035em;margin-bottom:16px}
+.bg__head p{color:var(--muted);max-width:30ch}
+.roles{grid-column:6/-1}
+.role{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:8px 28px;padding:26px 0;border-top:1px solid var(--line)}
+.role:last-child{border-bottom:1px solid var(--line)}
+.role .when{padding-top:5px}
+.role h4{margin:0;font:700 clamp(1.2rem,1rem + .6vw,1.5rem)/1.2 var(--display);letter-spacing:-.02em}
+.role .org{font-weight:500;color:var(--accent);margin:2px 0 8px}
+.role p,.role li{font-size:.98rem}
+.role ul{margin-top:6px}
+.role ul li{position:relative;padding-left:18px;margin-top:4px}
+.role ul li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.sub{margin-top:14px;padding-left:16px;border-left:2px solid var(--tint)}
+.sub b{display:block}
+.sub .when{display:block;padding:0}
+
 .brief{padding:clamp(4rem,3rem + 5vw,7rem) 0}
 .brief .folio{grid-column:1/-1}
 .brief__bio{grid-column:1/8}
@@ -119,6 +142,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 @media (prefers-contrast:more){:root{--muted:#2B3340;--line:rgba(19,26,36,.5)}.row p,.work .folio,.work__note{color:#fff}}
 @media (forced-colors:active){.btn,.row .go{border:2px solid ButtonText}.hero__media img{clip-path:none}}
+@media(max-width:1000px){.bg__head{grid-column:1/-1;position:static;margin-bottom:28px}.roles{grid-column:1/-1}}
 @media(max-width:900px){.row{grid-template-columns:1fr;gap:12px}.row .go{justify-self:start}.pillars{grid-template-columns:1fr 1fr}.pillars li:nth-child(n+3){margin-top:20px}}
 @media(max-width:760px){
 .links a:not(.navcta){display:none}
@@ -133,6 +157,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .pillars li:nth-child(n+3){margin-top:0}
 .pillars li::before{left:-30px;top:4px}
 .reasons,.facts{margin-top:36px}
+.bg__head{position:static;margin-bottom:28px}
+.role{grid-template-columns:1fr;gap:4px}
+.role .when{padding-top:0}
 .btn{width:100%;justify-content:center}
 }
 </style>
@@ -177,7 +204,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <nav id="nav" aria-label="Main"><div class="wrap navrow">
   <a class="brand" href="#top">Raadi (Husayn) Chowdhury</a>
   <div class="links">
-    <a href="#about">About</a><a href="#story">Story</a><a href="#faq">Questions</a>
+    <a href="#about">About</a><a href="#story">Story</a><a href="#background">Background</a><a href="#faq">Questions</a>
     <a class="navcta" href="#work">Book a calm call</a>
   </div>
 </div></nav>
@@ -190,7 +217,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <a class="btn" href="#work">Choose your calm call <span aria-hidden="true">&#8595;</span></a>
   </div>
   <div class="hero__media">
-    <img src="images/raadi-chowdhury-portrait.jpg" width="1000" height="1000" alt="Raadi (Husayn) Chowdhury, smiling gently, in a white shirt with the sea behind him">
+    <picture>
+      <source type="image/avif" srcset="images/portrait-480.avif 480w, images/portrait-760.avif 760w, images/portrait-1040.avif 1040w" sizes="(max-width:760px) 70vw, (max-width:1400px) 36vw, 520px">
+      <img src="images/portrait-760.jpg" srcset="images/portrait-480.jpg 480w, images/portrait-760.jpg 760w, images/portrait-1040.jpg 1040w" sizes="(max-width:760px) 70vw, (max-width:1400px) 36vw, 520px" width="1000" height="1000" fetchpriority="high" decoding="async" alt="Raadi (Husayn) Chowdhury, smiling gently, in a white shirt with the sea behind him">
+    </picture>
     <p class="hero__cap" aria-hidden="true">Raadi (Husayn) Chowdhury</p>
   </div>
 </div></header>
@@ -236,8 +266,66 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </ol>
 </div></section>
 
+<section id="background" class="bg"><div class="wrap g12">
+  <h2 class="folio"><span aria-hidden="true">04 / </span>Work background</h2>
+  <div class="bg__head reveal">
+    <h3>More than 22 years, role by role.</h3>
+    <p>Banking, home finance, telecoms, operations and compliance. Newest first.</p>
+  </div>
+  <ol class="roles" aria-label="Roles, newest first">
+    <li class="role reveal"><span class="when">2026 to now</span><div>
+      <h4>Founder</h4><p class="org">RAADI AI, Birmingham</p>
+      <p>My AI consultancy. I help businesses, charities and individuals put AI to work, step by step.</p>
+    </div></li>
+    <li class="role reveal"><span class="when">2024 to now</span><div>
+      <h4>Chief Executive Officer</h4><p class="org">Raadi Capital Group, Birmingham</p>
+      <ul>
+        <li>UK-registered referrer for Dubai off-plan property with Damac, since September 2025.</li>
+        <li>Built the whole lead system with AI: website, lead forms, booking and two free buyer guides.</li>
+        <li>I also manage my own property portfolio.</li>
+      </ul>
+    </div></li>
+    <li class="role reveal"><span class="when">2014 to 2024</span><div>
+      <h4>Chief Executive Officer</h4><p class="org">My own management and IT consultancy, Birmingham</p>
+      <ul>
+        <li>Helped a charity grow its donations by 50% to £3M a year, working alongside its team.</li>
+        <li>Consultancy in planning, operations, change, business intelligence and cost saving.</li>
+        <li>Fundraising strategy, campaigns, online marketing and events.</li>
+        <li>Set up and ran fully working call centres.</li>
+        <li>IT: MS Dynamics and Salesforce CRM, websites, software development and testing.</li>
+        <li>Wrote process and procedure documents to regulatory standards.</li>
+      </ul>
+    </div></li>
+    <li class="role reveal"><span class="when">2011 to 2015</span><div>
+      <h4>Chief Operations Officer</h4><p class="org">WorldSIM, London</p>
+      <ul>
+        <li>Revenue up 25%, with operating costs down 20%.</li>
+        <li>Customer satisfaction up 40%.</li>
+        <li>Led the sales, operations and customer experience teams, reporting to the CEO and Board.</li>
+      </ul>
+    </div></li>
+    <li class="role reveal"><span class="when">2010 to 2011</span><div>
+      <h4>Director of Sales</h4><p class="org">ABTV Network, London</p>
+      <p>Revenue up 50% through sales strategy and new markets, within regulatory standards.</p>
+    </div></li>
+    <li class="role reveal"><span class="when">2004 to 2010</span><div>
+      <h4>Three roles in six years</h4><p class="org">Al Rayan Bank, formerly IBB, Birmingham</p>
+      <div class="sub"><b>Home Purchase Plan Sales and Service Manager</b><span class="when">2008 to 2010</span>
+        <p>Recruited, trained and led the sales team. Conversion rates up 60%.</p></div>
+      <div class="sub"><b>Operations Analyst</b><span class="when">2006 to 2008</span>
+        <p>Wrote the 200-page process document behind regulatory approval of the bank's home purchase plan, and the FSA "Market Contingency Plan". Ran training and compliance workshops.</p></div>
+      <div class="sub"><b>Customer Services Team Leader</b><span class="when">2004 to 2006</span>
+        <p>Helped the bank win its FSA banking licence and set up its first call centre.</p></div>
+    </div></li>
+    <li class="role reveal"><span class="when">2002 to 2003</span><div>
+      <h4>Mortgage Seller</h4><p class="org">NatWest Mortgages Direct, Birmingham</p>
+      <p>Where it started: relationship-led mortgage sales.</p>
+    </div></li>
+  </ol>
+</div></section>
+
 <section id="brief" class="brief"><div class="wrap g12">
-  <h2 class="folio"><span aria-hidden="true">04 / </span>In brief, for hosts and introductions</h2>
+  <h2 class="folio"><span aria-hidden="true">05 / </span>In brief, for hosts and introductions</h2>
   <div class="brief__bio reveal">
     <p>Raadi (Husayn) Chowdhury helps busy people take big decisions calmly: buying off-plan property in Dubai, or putting AI to work. He spent more than 22 years in UK banking, home finance and operations.</p>
     <p>At Al Rayan Bank he helped win its FSA banking licence, helped set up its first call centre and wrote the 200-page process document behind approval of its home purchase plan. As Chief Operations Officer at WorldSIM he delivered 25% revenue growth, cut operating costs by 20% and raised customer satisfaction by 40%.</p>
@@ -253,7 +341,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </div></section>
 
 <section id="faq" class="faq"><div class="wrap g12">
-  <h2 class="folio"><span aria-hidden="true">05 / </span>Questions</h2>
+  <h2 class="folio"><span aria-hidden="true">06 / </span>Questions</h2>
   <div class="faq__list">
     <div class="reveal"><h3>Who is Raadi Chowdhury?</h3><p>Raadi (Husayn) Chowdhury, also known as Raadi Husayn, is based in Birmingham, UK. He spent more than 22 years in UK banking, home finance and operations. Today he runs two businesses: Raadi Capital Group and RAADI AI.</p></div>
     <div class="reveal"><h3>What does Raadi help with?</h3><p>Two things. Through Raadi Capital Group, he is a UK-registered referrer who helps busy professionals buy off-plan property in Dubai. Through RAADI AI, he helps businesses, charities and individuals put AI to work, step by step.</p></div>
@@ -272,7 +360,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </main>
 
 <footer><div class="wrap">
-  <span>&copy; 2026 Raadi Chowdhury. All rights reserved.</span>
+  <span>&copy; 2026 Raadi (Husayn) Chowdhury. All rights reserved.</span>
   <span><a href="https://raadicapitalgroup.com">Raadi Capital Group</a> &middot; <a href="https://raadiai.com">RAADI AI</a></span>
 </div></footer>
 
