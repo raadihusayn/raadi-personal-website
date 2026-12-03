@@ -1,0 +1,9 @@
+**/.git
+**/.DS_Store
+**/.wrangler
+wrangler.jsonc
+.assetsignore
+.gitignore
+.nojekyll
+CNAME
+README.md
