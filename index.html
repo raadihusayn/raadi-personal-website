@@ -57,10 +57,10 @@ a:focus-visible{outline:3px solid #1B2A4A;outline-offset:3px;box-shadow:0 0 0 6p
 
 .hero__grid{align-items:center;min-height:min(88vh,820px)}
 .hero__text{grid-column:1/7;padding:48px 0;position:relative;z-index:2}
-.hero__media{grid-column:7/-1;grid-row:1;align-self:stretch;background:var(--tint);margin-right:calc(50% - 50vw);margin-top:-72px;display:flex;align-items:center;position:relative}
+.hero__media{grid-column:7/-1;grid-row:1;align-self:stretch;background:var(--tint);margin-right:calc(-1 * (max(0px,(100vw - 1240px) / 2) + clamp(20px,4vw,48px)));margin-top:-72px;display:flex;align-items:center;position:relative}
 .hero__media picture{display:contents}
 .hero__media img{width:min(76%,520px);height:auto;aspect-ratio:1/1;clip-path:circle(48.4%);margin-left:-11%;position:relative;z-index:2;filter:saturate(.86)}
-.hero__cap{writing-mode:vertical-rl;transform:rotate(180deg);position:absolute;right:calc(50vw - 50% + 28px);bottom:32px;font:500 .8rem var(--body);letter-spacing:.08em}
+.hero__cap{writing-mode:vertical-rl;transform:rotate(180deg);position:absolute;right:28px;bottom:32px;font:500 .8rem var(--body);letter-spacing:.08em}
 h1{font:800 clamp(3rem,1.2rem + 5.6vw,6.2rem)/.98 var(--display);letter-spacing:-.04em;max-width:8ch}
 .who{font-weight:500;font-size:1.12rem;max-width:36ch;margin:28px 0 30px;padding-left:22px;position:relative}
 .who::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--accent)}
@@ -157,7 +157,7 @@ footer{padding:clamp(3rem,2rem + 3vw,4.5rem) 0 28px;font-size:.95rem;border-top:
 
 @media (prefers-contrast:more){:root{--muted:#2B3340;--line:rgba(19,26,36,.5)}.row p,.work .folio,.work__note{color:#fff}}
 @media (forced-colors:active){.btn,.row .go{border:2px solid ButtonText}.hero__media img{clip-path:none}}
-@media(max-width:1000px){.bg__head{grid-column:1/-1;position:static;margin-bottom:28px}.roles{grid-column:1/-1}}
+@media(max-width:1000px){.hero__media img{margin-left:0;width:min(70%,520px)}.bg__head{grid-column:1/-1;position:static;margin-bottom:28px}.roles{grid-column:1/-1}}
 @media(max-width:900px){.foot{grid-template-columns:1fr 1fr}.foot__brand{grid-column:1/-1}.row{grid-template-columns:1fr;gap:12px}.row .go{justify-self:start}.pillars{grid-template-columns:1fr 1fr}.pillars li:nth-child(n+3){margin-top:20px}}
 @media(max-width:760px){
 .links a:not(.navcta){display:none}
