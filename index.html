@@ -51,6 +51,17 @@ a:focus-visible{outline:3px solid #1B2A4A;outline-offset:3px;box-shadow:0 0 0 6p
 .navcta{font-weight:700;border-bottom:2px solid var(--accent);opacity:0;visibility:hidden;transition:opacity .25s}
 .nav--scrolled .navcta{opacity:1;visibility:visible}
 
+.menu{display:none}
+.menu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;font-weight:700;font-size:.92rem;border:2px solid var(--accent);color:var(--accent)}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary::after{content:"";width:16px;height:10px;border-top:2px solid var(--accent);border-bottom:2px solid var(--accent)}
+.menu[open] summary{background:var(--accent);color:#fff}
+.menu[open] summary::after{border-color:#fff}
+.menu summary:focus-visible{outline:3px solid #1B2A4A;outline-offset:3px}
+.menu__panel{position:absolute;left:0;right:0;top:72px;background:#fff;border-top:1px solid var(--line);border-bottom:2px solid var(--accent);padding:8px 20px 20px;display:flex;flex-direction:column;box-shadow:0 18px 30px rgba(19,26,36,.12)}
+.menu__panel a{display:flex;align-items:center;min-height:52px;text-decoration:none;font-weight:500;font-size:1.05rem;border-bottom:1px solid var(--line)}
+.menu__panel .menu__cta{margin-top:16px;justify-content:center;background:var(--accent);color:#fff;font-weight:700;border:0;min-height:56px}
+
 .btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 32px;text-decoration:none;font-weight:700;background:var(--accent);color:#fff}
 .btn span{transition:transform .2s}
 .btn:hover span{transform:translate(3px,0)}
@@ -178,7 +189,7 @@ h1{font:800 clamp(3rem,1.2rem + 5.6vw,6.2rem)/.98 var(--display);letter-spacing:
 .contact p{margin:22px 0 30px;font-size:1.15rem;max-width:44ch}
 .two{display:flex;gap:16px;flex-wrap:wrap}
 footer{padding:clamp(3rem,2rem + 3vw,4.5rem) 0 28px;font-size:.95rem;border-top:1px solid var(--line)}
-.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:36px}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:36px}
 .foot__name{font:800 1.35rem/1.15 var(--display);letter-spacing:-.02em;margin-bottom:8px}
 .foot__brand p+p{color:var(--muted);max-width:30ch}
 .foot h2{font:500 .85rem/1.6 var(--body);color:var(--muted);margin-bottom:6px}
@@ -200,7 +211,8 @@ footer{padding:clamp(3rem,2rem + 3vw,4.5rem) 0 28px;font-size:.95rem;border-top:
 @media(max-width:1000px){.mentors{grid-template-columns:1fr 1fr;gap:28px}.mast{grid-template-columns:1fr 1fr}.hero__media img{margin-left:0;width:min(70%,520px)}.bg__head{grid-column:1/-1;position:static;margin-bottom:28px}.roles{grid-column:1/-1}}
 @media(max-width:900px){.lists{grid-template-columns:1fr}.foot{grid-template-columns:1fr 1fr}.foot__brand{grid-column:1/-1}.row{grid-template-columns:1fr;gap:12px}.row .go{justify-self:start}.pillars{grid-template-columns:1fr 1fr}.pillars li:nth-child(n+3){margin-top:20px}}
 @media(max-width:760px){
-.links a:not(.navcta){display:none}
+.links{display:none}
+.menu{display:block}
 .g12{display:block}
 .hero__grid{display:flex;flex-direction:column-reverse;min-height:0}
 .hero__media{margin:0 -20px;padding:36px 0 0;justify-content:center;align-self:stretch}
@@ -265,6 +277,9 @@ footer{padding:clamp(3rem,2rem + 3vw,4.5rem) 0 28px;font-size:.95rem;border-top:
     <a href="#work">Work with me</a><a href="#about">About</a><a href="#learning">Mentors</a><a href="#story">Story</a><a href="#background">Background</a><a href="#faq">Questions</a>
     <a class="navcta" href="#work">Book a calm call</a>
   </div>
+  <details class="menu" id="menu"><summary>Menu</summary>
+    <div class="menu__panel"><a href="#work">Work with me</a><a href="#about">About</a><a href="#learning">Mentors</a><a href="#story">Story</a><a href="#background">Background</a><a href="#faq">Questions</a><a class="menu__cta" href="#work">Book a calm call</a></div>
+  </details>
 </div></nav>
 
 <main id="main">
@@ -467,17 +482,6 @@ footer{padding:clamp(3rem,2rem + 3vw,4.5rem) 0 28px;font-size:.95rem;border-top:
       <p class="foot__name">Raadi (Husayn) Chowdhury</p>
       <p>Big Decisions, Taken Calmly. Based in Birmingham, United Kingdom.</p>
     </div>
-    <nav aria-labelledby="f-page">
-      <h2 id="f-page">This page</h2>
-      <ul>
-        <li><a href="#work">Work with me</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#learning">Mentors and learning</a></li>
-        <li><a href="#story">Story</a></li>
-        <li><a href="#background">Work background</a></li>
-        <li><a href="#faq">Questions</a></li>
-      </ul>
-    </nav>
     <nav aria-labelledby="f-call">
       <h2 id="f-call">Book a free call</h2>
       <ul>
@@ -511,6 +515,11 @@ footer{padding:clamp(3rem,2rem + 3vw,4.5rem) 0 28px;font-size:.95rem;border-top:
   if ('IntersectionObserver' in window && nav && hero) {
     new IntersectionObserver(function (l) { nav.classList.toggle('nav--scrolled', !l[0].isIntersecting); }, { rootMargin: '-80px 0px 0px 0px' }).observe(hero);
   } else if (nav) { nav.classList.add('nav--scrolled'); }
+  var menu = document.getElementById('menu');
+  if (menu) {
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) { menu.open = false; } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+  }
   var els = document.querySelectorAll('.reveal');
   if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
   var first = true;
