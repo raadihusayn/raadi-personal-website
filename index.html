@@ -116,6 +116,35 @@ h1{font:800 clamp(3rem,1.2rem + 5.6vw,6.2rem)/.98 var(--display);letter-spacing:
 .sub b{display:block}
 .sub .when{display:block;padding:0}
 
+.tag{display:inline-flex;align-items:center;gap:12px;font:700 .98rem/1.3 var(--body);color:var(--accent);margin-bottom:22px}
+.tag::before{content:"";width:34px;height:2px;background:var(--accent)}
+
+.learn{padding:clamp(4rem,3rem + 5vw,7rem) 0;background:var(--accent);color:#fff}
+.learn .folio{color:rgba(255,255,255,.72)}
+.learn__h{font:800 clamp(2.4rem,1.4rem + 4vw,4.6rem)/1 var(--display);letter-spacing:-.04em;max-width:19ch}
+.learn__intro{margin:22px 0 clamp(2.2rem,4vw,3.6rem);font-size:1.15rem;max-width:50ch;color:rgba(255,255,255,.84)}
+.mentors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px}
+.mentors li{counter-increment:m;border-top:2px solid #fff;padding:20px 0 6px}
+.mentors{counter-reset:m}
+.mentors li::before{content:"Mentor 0" counter(m);display:block;font:500 .85rem var(--body);color:rgba(255,255,255,.72);margin-bottom:14px}
+.mentors h4{margin:0;font:800 clamp(1.7rem,1.1rem + 1.5vw,2.5rem)/1.02 var(--display);letter-spacing:-.035em}
+.mentors .with{font-weight:700;margin:12px 0 4px}
+.mentors p{font-size:.98rem;color:rgba(255,255,255,.84)}
+.mentors .with{color:#fff}
+.learn__sub{font:800 clamp(1.5rem,1.1rem + 1.2vw,2.1rem)/1.1 var(--display);letter-spacing:-.03em;margin:clamp(3rem,5vw,4.5rem) 0 10px}
+.learn__note{color:rgba(255,255,255,.72);font-size:.95rem;margin-bottom:22px}
+.mast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:d}
+.mast li{counter-increment:d;background:#fff;color:var(--ink);padding:22px 22px 24px;min-height:168px;display:flex;flex-direction:column;justify-content:space-between}
+.mast li::before{content:"0" counter(d);font:800 2.4rem/1 var(--display);letter-spacing:-.03em;color:var(--accent)}
+.mast b{display:block;font:800 clamp(1.2rem,1rem + .6vw,1.5rem)/1.12 var(--display);letter-spacing:-.02em}
+.mast span{font-size:.9rem;color:var(--muted)}
+.lists{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(28px,5vw,72px)}
+.lists li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 18px;padding:14px 0;border-top:1px solid rgba(255,255,255,.22)}
+.lists li:last-child{border-bottom:1px solid rgba(255,255,255,.22)}
+.lists b{font-weight:700}
+.lists .by{grid-column:1;font-size:.93rem;color:rgba(255,255,255,.78)}
+.lists .yr{grid-column:2;grid-row:1;font-size:.9rem;color:rgba(255,255,255,.78);white-space:nowrap;padding-top:2px}
+
 .brief{padding:clamp(4rem,3rem + 5vw,7rem) 0}
 .brief .folio{grid-column:1/-1}
 .brief__bio{grid-column:1/8}
@@ -156,10 +185,10 @@ footer{padding:clamp(3rem,2rem + 3vw,4.5rem) 0 28px;font-size:.95rem;border-top:
 .js .reveal.instant{transition:none}
 @media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
-@media (prefers-contrast:more){:root{--muted:#2B3340;--line:rgba(19,26,36,.5)}.row p,.work .folio,.work__note{color:#fff}}
+@media (prefers-contrast:more){:root{--muted:#2B3340;--line:rgba(19,26,36,.5)}.row p,.work .folio,.work__note,.learn .folio,.learn__intro,.mentors p,.mentors li::before,.learn__note,.lists .by,.lists .yr{color:#fff}}
 @media (forced-colors:active){.btn,.row .go{border:2px solid ButtonText}.hero__media img{clip-path:none}}
-@media(max-width:1000px){.hero__media img{margin-left:0;width:min(70%,520px)}.bg__head{grid-column:1/-1;position:static;margin-bottom:28px}.roles{grid-column:1/-1}}
-@media(max-width:900px){.foot{grid-template-columns:1fr 1fr}.foot__brand{grid-column:1/-1}.row{grid-template-columns:1fr;gap:12px}.row .go{justify-self:start}.pillars{grid-template-columns:1fr 1fr}.pillars li:nth-child(n+3){margin-top:20px}}
+@media(max-width:1000px){.mentors{grid-template-columns:1fr 1fr;gap:28px}.mast{grid-template-columns:1fr 1fr}.hero__media img{margin-left:0;width:min(70%,520px)}.bg__head{grid-column:1/-1;position:static;margin-bottom:28px}.roles{grid-column:1/-1}}
+@media(max-width:900px){.lists{grid-template-columns:1fr}.foot{grid-template-columns:1fr 1fr}.foot__brand{grid-column:1/-1}.row{grid-template-columns:1fr;gap:12px}.row .go{justify-self:start}.pillars{grid-template-columns:1fr 1fr}.pillars li:nth-child(n+3){margin-top:20px}}
 @media(max-width:760px){
 .links a:not(.navcta){display:none}
 .g12{display:block}
@@ -177,6 +206,9 @@ footer{padding:clamp(3rem,2rem + 3vw,4.5rem) 0 28px;font-size:.95rem;border-top:
 .role{grid-template-columns:1fr;gap:4px}
 .role .when{padding-top:0}
 .btn{width:100%;justify-content:center}
+.mentors{grid-template-columns:1fr;gap:22px}
+.mast{gap:12px}
+.mast li{min-height:140px;padding:18px}
 }
 </style>
 
@@ -186,8 +218,8 @@ footer{padding:clamp(3rem,2rem + 3vw,4.5rem) 0 28px;font-size:.95rem;border-top:
   "@type": "Person",
   "name": "Raadi Chowdhury",
   "alternateName": ["Raadi Husayn", "Raadi (Husayn) Chowdhury"],
-  "jobTitle": "Founder of Raadi Capital Group and RAADI AI",
-  "description": "Raadi (Husayn) Chowdhury helps busy people take big decisions calmly: buying off-plan property in Dubai, or putting AI to work. Behind that sit more than 22 years in UK banking, home finance and operations, including helping Al Rayan Bank win its FSA banking licence.",
+  "jobTitle": "Entrepreneur and philanthropist. Founder of Raadi Capital Group and RAADI AI",
+  "description": "Raadi (Husayn) Chowdhury is an entrepreneur and philanthropist who helps busy people take big decisions calmly: buying off-plan property in Dubai, or putting AI to work. Behind that sit more than 22 years in UK banking, home finance and operations, including helping Al Rayan Bank win its FSA banking licence.",
   "image": "https://raadi.co.uk/images/raadi-chowdhury-portrait.jpg",
   "url": "https://raadi.co.uk/",
   "address": { "@type": "PostalAddress", "addressLocality": "Birmingham", "addressCountry": "GB" },
@@ -205,7 +237,7 @@ footer{padding:clamp(3rem,2rem + 3vw,4.5rem) 0 28px;font-size:.95rem;border-top:
   "@type": "FAQPage",
   "mainEntity": [
     { "@type": "Question", "name": "Who is Raadi Chowdhury?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Raadi (Husayn) Chowdhury, also known as Raadi Husayn, is based in Birmingham, UK. He spent more than 22 years in UK banking, home finance and operations. Today he runs two businesses: Raadi Capital Group and RAADI AI." } },
+      "acceptedAnswer": { "@type": "Answer", "text": "Raadi (Husayn) Chowdhury, also known as Raadi Husayn, is an entrepreneur and philanthropist based in Birmingham, UK. He spent more than 22 years in UK banking, home finance and operations. Today he runs two businesses: Raadi Capital Group and RAADI AI." } },
     { "@type": "Question", "name": "What does Raadi help with?",
       "acceptedAnswer": { "@type": "Answer", "text": "Two things. Through Raadi Capital Group, he is a UK-registered referrer who helps busy professionals buy off-plan property in Dubai. Through RAADI AI, he helps businesses, charities and individuals put AI to work, step by step." } },
     { "@type": "Question", "name": "How do I book a call, and what does it cost?",
@@ -220,7 +252,7 @@ footer{padding:clamp(3rem,2rem + 3vw,4.5rem) 0 28px;font-size:.95rem;border-top:
 <nav id="nav" aria-label="Main"><div class="wrap navrow">
   <a class="brand" href="#top">Raadi (Husayn) Chowdhury</a>
   <div class="links">
-    <a href="#about">About</a><a href="#story">Story</a><a href="#background">Background</a><a href="#faq">Questions</a>
+    <a href="#about">About</a><a href="#story">Story</a><a href="#background">Background</a><a href="#learning">Mentors</a><a href="#faq">Questions</a>
     <a class="navcta" href="#work">Book a calm call</a>
   </div>
 </div></nav>
@@ -228,6 +260,7 @@ footer{padding:clamp(3rem,2rem + 3vw,4.5rem) 0 28px;font-size:.95rem;border-top:
 <main id="main">
 <header id="top" class="hero"><div class="wrap g12 hero__grid">
   <div class="hero__text">
+    <p class="tag">Entrepreneur and philanthropist</p>
     <h1>Big Decisions, Taken Calmly</h1>
     <p class="who">I help busy people take big decisions calmly, step by step: buying property in Dubai, or putting AI to work.</p>
     <a class="btn" href="#work">Choose your calm call <span aria-hidden="true">&#8595;</span></a>
@@ -340,15 +373,58 @@ footer{padding:clamp(3rem,2rem + 3vw,4.5rem) 0 28px;font-size:.95rem;border-top:
   </ol>
 </div></section>
 
+<section id="learning" class="learn"><div class="wrap">
+  <h2 class="folio"><span aria-hidden="true">05 / </span>Mentors and learning</h2>
+  <h3 class="learn__h reveal">Always learning, from people who have done it.</h3>
+  <p class="learn__intro reveal">Experience got me here. Mentors keep me sharp. These are the people I learn from, and what I study with them.</p>
+  <ol class="mentors" aria-label="My mentors">
+    <li class="reveal"><h4>Vishen Lakhiani</h4><p class="with">Mindvalley University</p><p>AI for Founders, and my Mindvalley Masteries.</p></li>
+    <li class="reveal"><h4>Rob Moore</h4><p class="with">Progressive Property and Money School Gold</p><p>Property, money and business. AI Profit School, with Sabrina Stocker.</p></li>
+    <li class="reveal"><h4>Sabrina Stocker</h4><p class="with">AI Profit School</p><p>AI Mastermind and the AI Advantage Masterclass, with Rob Moore.</p></li>
+    <li class="reveal"><h4>Iman Oubou</h4><p class="with">vocable.ai</p><p>AI content and AI avatars.</p></li>
+  </ol>
+  <h3 class="learn__sub">Mindvalley Masteries</h3>
+  <p class="learn__note">Micro degrees at Mindvalley University, 2025 to 2027.</p>
+  <ol class="mast reveal" aria-label="Mindvalley Masteries">
+    <li><div><b>AI for Founders</b><span>Mastery</span></div></li>
+    <li><div><b>AI</b><span>Mastery</span></div></li>
+    <li><div><b>Entrepreneurship</b><span>Mastery</span></div></li>
+    <li><div><b>Social Media</b><span>Mastery</span></div></li>
+  </ol>
+  <div class="lists">
+    <div class="reveal"><h3 class="learn__sub">Courses</h3>
+    <ul>
+      <li><b>AI Mastermind</b><span class="by">Sabrina Stocker and Rob Moore</span><span class="yr">2026 to 2027</span></li>
+      <li><b>AI Advantage Masterclass</b><span class="by">Sabrina Stocker and Rob Moore</span><span class="yr">2026</span></li>
+      <li><b>AI Content Income System</b><span class="by">Iman Oubou</span><span class="yr">2026 to 2027</span></li>
+      <li><b>Claude Masterclass for Social Media</b><span class="by">Iman Oubou</span><span class="yr">2026</span></li>
+      <li><b>Neuroscience, Psychology and Cognitive Performance Masterclass</b><span class="by">LoveBrain</span><span class="yr">2025</span></li>
+      <li><b>Wealth Through Property</b><span class="by">SH Wealth Academy and Touchstone Wealth Academy</span><span class="yr">2024 and 2025</span></li>
+      <li><b>Management Development Programme and Situational Leadership</b><span class="by">Al Rayan Bank</span><span class="yr">2010</span></li>
+      <li><b>Sales and Service</b><span class="by">NatWest</span><span class="yr">2002</span></li>
+    </ul></div>
+    <div class="reveal"><h3 class="learn__sub">Memberships</h3>
+    <ul>
+      <li><b>Mindvalley University</b><span class="by">Vishen Lakhiani</span><span class="yr">Since 2025</span></li>
+      <li><b>Progressive Property</b><span class="by">Rob Moore</span><span class="yr">Since 2026</span></li>
+      <li><b>Money School Gold</b><span class="by">Rob Moore</span><span class="yr">Since 2026</span></li>
+      <li><b>AI Profit School</b><span class="by">Rob Moore and Sabrina Stocker</span><span class="yr">Since 2026</span></li>
+      <li><b>vocable.ai community</b><span class="by">Iman Oubou</span><span class="yr">Since 2026</span></li>
+      <li><b>LoveBrain</b><span class="by">Yusuf Aslam and Francesca Del Corso</span><span class="yr">Since 2021</span></li>
+    </ul></div>
+  </div>
+</div></section>
+
 <section id="brief" class="brief"><div class="wrap g12">
-  <h2 class="folio"><span aria-hidden="true">05 / </span>In brief, for hosts and introductions</h2>
+  <h2 class="folio"><span aria-hidden="true">06 / </span>In brief, for hosts and introductions</h2>
   <div class="brief__bio reveal">
-    <p>Raadi (Husayn) Chowdhury helps busy people take big decisions calmly: buying off-plan property in Dubai, or putting AI to work. He spent more than 22 years in UK banking, home finance and operations.</p>
+    <p>Raadi (Husayn) Chowdhury is an entrepreneur and philanthropist. He helps busy people take big decisions calmly: buying off-plan property in Dubai, or putting AI to work. He spent more than 22 years in UK banking, home finance and operations.</p>
     <p>At Al Rayan Bank he helped win its FSA banking licence, helped set up its first call centre and wrote the 200-page process document behind approval of its home purchase plan. As Chief Operations Officer at WorldSIM he delivered 25% revenue growth, cut operating costs by 20% and raised customer satisfaction by 40%.</p>
-    <p>Today he runs Raadi Capital Group, as a UK-registered referrer for Dubai off-plan property, and RAADI AI, his AI consultancy. He is based in Birmingham.</p>
+    <p>Today he runs Raadi Capital Group, as a UK-registered referrer for Dubai off-plan property, and RAADI AI, his AI consultancy. He is mentored by Vishen Lakhiani, Rob Moore, Sabrina Stocker and Iman Oubou, and studies at Mindvalley University. He is based in Birmingham.</p>
   </div>
   <dl class="facts reveal">
     <div><dt>Name</dt><dd>Raadi Chowdhury, also known as Raadi Husayn</dd></div>
+    <div><dt>Known as</dt><dd>Entrepreneur and philanthropist</dd></div>
     <div><dt>Based in</dt><dd>Birmingham, United Kingdom</dd></div>
     <div><dt>Topics</dt><dd>Buying off-plan in Dubai, calmly. Putting AI to work, step by step.</dd></div>
     <div><dt>Message</dt><dd>Big Decisions, Taken Calmly</dd></div>
@@ -357,9 +433,9 @@ footer{padding:clamp(3rem,2rem + 3vw,4.5rem) 0 28px;font-size:.95rem;border-top:
 </div></section>
 
 <section id="faq" class="faq"><div class="wrap g12">
-  <h2 class="folio"><span aria-hidden="true">06 / </span>Questions</h2>
+  <h2 class="folio"><span aria-hidden="true">07 / </span>Questions</h2>
   <div class="faq__list">
-    <div class="reveal"><h3>Who is Raadi Chowdhury?</h3><p>Raadi (Husayn) Chowdhury, also known as Raadi Husayn, is based in Birmingham, UK. He spent more than 22 years in UK banking, home finance and operations. Today he runs two businesses: Raadi Capital Group and RAADI AI.</p></div>
+    <div class="reveal"><h3>Who is Raadi Chowdhury?</h3><p>Raadi (Husayn) Chowdhury, also known as Raadi Husayn, is an entrepreneur and philanthropist based in Birmingham, UK. He spent more than 22 years in UK banking, home finance and operations. Today he runs two businesses: Raadi Capital Group and RAADI AI.</p></div>
     <div class="reveal"><h3>What does Raadi help with?</h3><p>Two things. Through Raadi Capital Group, he is a UK-registered referrer who helps busy professionals buy off-plan property in Dubai. Through RAADI AI, he helps businesses, charities and individuals put AI to work, step by step.</p></div>
     <div class="reveal"><h3>How do I book a call, and what does it cost?</h3><p>Choose the business that fits and book on its website. The first call is free and lasts 30 minutes. Property buyers pay Raadi nothing. For AI work, what it costs depends on what you need, and that is explained on the RAADI AI website.</p></div>
   </div>
@@ -387,6 +463,7 @@ footer{padding:clamp(3rem,2rem + 3vw,4.5rem) 0 28px;font-size:.95rem;border-top:
         <li><a href="#about">About</a></li>
         <li><a href="#story">Story</a></li>
         <li><a href="#background">Work background</a></li>
+        <li><a href="#learning">Mentors and learning</a></li>
         <li><a href="#faq">Questions</a></li>
       </ul>
     </nav>
