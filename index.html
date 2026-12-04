@@ -243,6 +243,11 @@ footer{padding:clamp(3rem,2rem + 3vw,4.5rem) 0 28px;font-size:.95rem;border-top:
 .brand{font-size:.88rem}
 .fold__n{font-size:0;gap:0}
 }
+
+/* Justified body text on wider screens. Phones and small tablets stay left-aligned, where short lines would leave gaps. */
+@media (min-width:900px){
+.about__body p:not(.lede),.brief__bio p,.faq__list p{text-align:justify}
+}
 </style>
 
 <script type="application/ld+json">
